@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoberCoin | DOBER</title>
+  <meta name="description" content="DoberCoin is a community-driven meme token built around loyalty, strength, and the pack." />
+  <style>
+    :root {
+      --gold: #f8c14a;
+      --gold2: #d88718;
+      --dark: #060606;
+      --card: rgba(18, 18, 22, .72);
+      --line: rgba(255,255,255,.12);
+      --muted: #b8b8c2;
+      --green: #44ff9a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: #fff;
+      background: #050505;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(248,193,74,.28), transparent 28%),
+        radial-gradient(circle at 82% 8%, rgba(255,113,31,.17), transparent 26%),
+        radial-gradient(circle at 70% 84%, rgba(42,98,255,.17), transparent 32%),
+        linear-gradient(180deg, #090909, #010101);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at center, black 20%, transparent 78%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .ticker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(0,0,0,.72);
+      border-bottom: 1px solid rgba(248,193,74,.25);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      white-space: nowrap;
+      height: 38px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: scroll 26s linear infinite;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .ticker-track span { margin: 0 24px; }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .wrap {
+      width: min(1220px, calc(100% - 38px));
+      margin: 0 auto;
+    }
+
+    nav {
+      padding-top: 64px;
+      height: 118px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 1000;
+      letter-spacing: -.04em;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(248,193,74,.7);
+      box-shadow: 0 0 28px rgba(248,193,74,.35);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      letter-spacing: .22em;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: #dedee8;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 22px;
+      border-radius: 18px;
+      font-weight: 1000;
+      transition: .18s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .primary {
+      color: #121212;
+      background: linear-gradient(135deg, #ffe08a, var(--gold), var(--gold2));
+      box-shadow: 0 18px 55px rgba(248,193,74,.22);
+    }
+
+    .ghost {
+      background: rgba(255,255,255,.06);
+      border-color: var(--line);
+      backdrop-filter: blur(15px);
+    }
+
+    .hero {
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 54px;
+      align-items: center;
+      padding: 44px 0 70px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(248,193,74,.1);
+      border: 1px solid rgba(248,193,74,.32);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(55px, 8vw, 104px);
+      letter-spacing: -.085em;
+      line-height: .88;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #fff3c4, var(--gold), #ff8b22);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 35px rgba(248,193,74,.16);
+    }
+
+    .lead {
+      max-width: 640px;
+      margin: 28px 0 0;
+      color: #d8d8df;
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .contract {
+      margin-top: 22px;
+      max-width: 660px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--line);
+      color: #bdbdc7;
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .contract code {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #fff;
+    }
+
+    .copy {
+      flex: 0 0 auto;
+      font-weight: 900;
+      color: #111;
+      background: var(--gold);
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 42px;
+      padding: 2px;
+      background: linear-gradient(135deg, #fff2b0, var(--gold), #8f4a05, #171717);
+      box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 90px rgba(248,193,74,.14);
+      overflow: hidden;
+    }
+
+    .hero-card-inner {
+      min-height: 580px;
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(248,193,74,.28), transparent 38%),
+        linear-gradient(180deg, rgba(255,255,255,.07), transparent),
+        rgba(7,7,8,.96);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .rings {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      border: 1px solid rgba(248,193,74,.18);
+      animation: spin 18s linear infinite;
+    }
+
+    .rings::before, .rings::after {
+      content: "";
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(248,193,74,.18);
+    }
+
+    .rings::after {
+      inset: 88px;
+      border-style: solid;
+      opacity: .65;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .logo-main {
+      width: min(420px, 82vw);
+      height: min(420px, 82vw);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(248,193,74,.78);
+      box-shadow:
+        0 0 40px rgba(248,193,74,.42),
+        0 0 95px rgba(248,193,74,.19);
+      animation: float 5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-1.5deg) scale(1); }
+      50% { transform: translateY(-14px) rotate(1.5deg) scale(1.02); }
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+      margin-bottom: 76px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      color: #fff;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 74px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 12px;
+      font-weight: 1000;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: .95;
+      letter-spacing: -.07em;
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 17px;
+      max-width: 620px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature, .buy-step, .roadmap-card {
+      border: 1px solid var(--line);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border-radius: 30px;
+      padding: 28px;
+      transition: .2s ease;
+    }
+
+    .feature:hover, .buy-step:hover, .roadmap-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(248,193,74,.42);
+      box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(248,193,74,.12);
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3, .buy-step h3, .roadmap-card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .feature p, .buy-step p, .roadmap-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .buy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step-num {
+      color: #111;
+      background: var(--gold);
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 1000;
+      margin-bottom: 18px;
+    }
+
+    .community-box {
+      border: 1px solid rgba(248,193,74,.24);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(248,193,74,.18), transparent 32%),
+        rgba(18,18,22,.78);
+      backdrop-filter: blur(18px);
+      border-radius: 38px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pulse {
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(248,193,74,.11);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(.9); opacity: .55; }
+      50% { transform: scale(1.16); opacity: .85; }
+    }
+
+    .social-buttons {
+      display: grid;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0 46px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #777783;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .stats-bar, .features, .buy-grid, .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .community-box { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 28px, 1220px); }
+      nav { padding-top: 58px; }
+      .nav-buy { display: none; }
+      h1 { font-size: 56px; }
+      .hero-card-inner { min-height: 430px; }
+      .stats-bar, .features, .buy-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .contract { flex-direction: column; align-items: stretch; }
+      .section-head { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>DOBERCOIN</span><span>LOYALTY</span><span>STRENGTH</span><span>COMMUNITY</span><span>THE PACK IS FORMING</span>
+      <span>DOBERCOIN</span><span>LOYALTY</span><span>STRENGTH</span><span>COMMUNITY</span><span>THE PACK IS FORMING</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="DoberCoin logo">
+        <span>DoberCoin<small>DOBER</small></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#why">Why DOBER</a>
+        <a href="#buy">How to Buy</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#community">Community</a>
+      </div>
+
+      <a class="btn primary nav-buy" href="https://moonshot.com/5LuNFwtbCfwWxXmYNQvMAdoWAE3YksBB3DvsxVJPmoon?ref=skT5wh" target="_blank">Buy DOBER ↗</a>
+    </nav>
+
+    <section id="top" class="hero">
+      <div>
+        <div class="pill">🔥 Day 3 momentum • Early pack forming</div>
+        <h1>Built for<br><span>the pack.</span></h1>
+        <p class="lead">
+          DoberCoin is a community-driven meme token powered by loyalty, strength, and early energy.
+          The pack is growing, the community is forming, and the movement is still early.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="https://moonshot.com/5LuNFwtbCfwWxXmYNQvMAdoWAE3YksBB3DvsxVJPmoon?ref=skT5wh" target="_blank">Buy on Moonshot ↗</a>
+          <a class="btn ghost" href="https://t.me/+EzwYNojpKAY1MWUx" target="_blank">Join Telegram 💬</a>
+          <a class="btn ghost" href="https://x.com/dober_coin_" target="_blank">Follow X</a>
+        </div>
+
+        <div class="contract">
+          <span>CA</span>
+          <code id="ca">5LuNFwtbCfwWxXmYNQvMAdoWAE3YksBB3DvsxVJPmoon</code>
+          <button class="copy" onclick="copyCA()">Copy</button>
+        </div>
+
+        <p class="muted" style="font-size:12px;margin-top:18px">
+          Meme/community token. No financial advice. Crypto is risky. Always DYOR.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="rings"></div>
+          <img class="logo-main" src="logo.png" alt="DoberCoin token logo">
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat"><strong>160+</strong><span>Telegram members</span></div>
+      <div class="stat"><strong>90+</strong><span>X community</span></div>
+      <div class="stat"><strong>Day 3</strong><span>Early momentum</span></div>
+      <div class="stat"><strong>DOBER</strong><span>Moonshot token</span></div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Why DoberCoin</p>
+          <h2>More than noise.<br>It’s a pack.</h2>
+        </div>
+        <p class="muted">
+          DoberCoin is built around the strongest meme coin ingredients:
+          identity, community, consistency, and early momentum.
+        </p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <div class="icon">🐕</div>
+          <h3>Strong identity</h3>
+          <p>Doberman energy: loyalty, protection, confidence, and strength.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">⚡</div>
+          <h3>Early momentum</h3>
+          <p>New community, early traction, and room to grow from the ground up.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🔥</div>
+          <h3>Community first</h3>
+          <p>The pack drives visibility, engagement, and the culture behind DOBER.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="buy" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How to buy</p>
+          <h2>Get in with the pack.</h2>
+        </div>
+      </div>
+
+      <div class="buy-grid">
+        <article class="buy-step"><div class="step-num">1</div><h3>Open Moonshot</h3><p>Tap the Buy button and open DoberCoin directly on Moonshot.</p></article>
+        <article class="buy-step"><div class="step-num">2</div><h3>Connect wallet</h3><p>Use your wallet and make sure you are on the official DOBER token page.</p></article>
+        <article class="buy-step"><div class="step-num">3</div><h3>Choose amount</h3><p>Start small, manage risk, and only use what you are comfortable with.</p></article>
+        <article class="buy-step"><div class="step-num">4</div><h3>Join Telegram</h3><p>After buying, join the pack and stay connected with the community.</p></article>
+      </div>
+    </section>
+
+    <section id="community" class="section">
+      <div class="community-box">
+        <div class="pulse"></div>
+        <div>
+          <p class="eyebrow">Join the movement</p>
+          <h2>The pack is still early.</h2>
+          <p class="muted">
+            The Telegram is where the early community gathers, shares updates, and pushes visibility.
+            If you are watching from the sidelines, this is where the action starts.
+          </p>
+        </div>
+        <div class="social-buttons">
+          <a class="btn primary" href="https://t.me/+EzwYNojpKAY1MWUx" target="_blank">Join Telegram 💬</a>
+          <a class="btn ghost" href="https://x.com/dober_coin_" target="_blank">Follow on X</a>
+          <a class="btn ghost" href="https://moonshot.com/5LuNFwtbCfwWxXmYNQvMAdoWAE3YksBB3DvsxVJPmoon?ref=skT5wh" target="_blank">View on Moonshot ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <p class="eyebrow">Roadmap</p>
+      <h2>Built step by step.</h2>
+      <div class="roadmap-grid" style="margin-top:28px">
+        <article class="roadmap-card"><h3>Phase 1</h3><p>Launch token, build Telegram, establish the first wave of the pack.</p></article>
+        <article class="roadmap-card"><h3>Phase 2</h3><p>Grow visibility on X, Reddit, and community-driven channels.</p></article>
+        <article class="roadmap-card"><h3>Phase 3</h3><p>Upgrade branding, expand content, and create stronger community campaigns.</p></article>
+        <article class="roadmap-card"><h3>Phase 4</h3><p>Explore partnerships, bigger visibility pushes, and long-term pack growth.</p></article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 DoberCoin. Built by the pack.</span>
+      <span>No financial advice. Always DYOR.</span>
+    </footer>
+  </div>
+
+  <script>
+    function copyCA() {
+      const ca = document.getElementById("ca").textContent;
+      navigator.clipboard.writeText(ca);
+      const btn = document.querySelector(".copy");
+      btn.textContent = "Copied";
+      setTimeout(() => btn.textContent = "Copy", 1300);
+    }
+  </script>
+</body>
+</html>
